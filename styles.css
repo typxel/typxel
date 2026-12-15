@@ -371,24 +371,32 @@ code {
   justify-content: space-between;
   gap: 10px;
   margin-top: 10px;
-  padding: 8px 10px;
-  background: var(--bg-root);
-  border: 1px solid var(--border-subtle);
-  border-radius: 8px;
+  padding: 6px;
+  background: #0D1210;
+  border: 1px solid #1F2925;
+  border-radius: 10px;
 }
 
 .playground-input {
   flex: 1;
   min-width: 0;
-  background: transparent;
-  border: none;
-  color: var(--text-primary);
+  background: #0A0D0C;
+  border: 1px solid #1F2925;
+  border-radius: 8px;
+  padding: 7px 11px;
+  color: #FFFFFF;
   font-size: 12px;
   outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
 .playground-input::placeholder {
   color: var(--text-muted);
+}
+
+.playground-input:focus {
+  border-color: #00E676;
+  box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.16);
 }
 
 .playground-stage {
@@ -481,20 +489,29 @@ code {
   max-width: 340px;
 }
 
+#presetSearchInput,
 .gallery-search {
   width: 100%;
-  height: 38px;
+  height: 40px;
   padding: 0 14px;
   border-radius: 8px;
-  border: 1px solid var(--border-strong);
-  background: var(--bg-surface);
-  color: var(--text-primary);
+  border: 1px solid #1F2925;
+  background: #0A0D0C;
+  color: #FFFFFF;
   font-size: 13px;
   outline: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
+#presetSearchInput::placeholder,
+.gallery-search::placeholder {
+  color: var(--text-muted);
+}
+
+#presetSearchInput:focus,
 .gallery-search:focus {
-  border-color: var(--accent);
+  border-color: #00E676;
+  box-shadow: 0 0 0 3px rgba(0, 230, 118, 0.16);
 }
 
 .gallery-pills {
@@ -542,37 +559,42 @@ code {
 .faq-list {
   max-width: 780px;
   margin: 0 auto;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
 }
 
 .faq-item {
-  background: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: 10px;
-  padding: 14px 18px;
-  transition: border-color 150ms ease;
+  background: #121715;
+  border: 1px solid #1F2925;
+  border-radius: 12px;
+  padding: 18px 22px;
+  margin-bottom: 12px;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
 }
 
+.faq-item:hover,
 .faq-item[open] {
-  border-color: var(--accent-mid);
+  border-color: #00E676;
+  box-shadow: 0 0 16px rgba(0, 230, 118, 0.08);
 }
 
 .faq-item summary {
-  font-size: 14px;
+  font-size: 15px;
   font-weight: 600;
+  color: var(--text-primary);
   cursor: pointer;
   list-style: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 14px;
+}
+
+.faq-item summary::-webkit-details-marker {
+  display: none;
 }
 
 .faq-item summary::after {
   content: "+";
-  color: var(--accent);
+  color: #00E676;
   font-size: 18px;
   font-weight: 700;
   flex-shrink: 0;
@@ -583,35 +605,40 @@ code {
 }
 
 .faq-item p {
-  margin: 10px 0 0;
-  font-size: 13px;
+  margin: 12px 0 0;
+  font-size: 13.5px;
+  line-height: 1.65;
   color: var(--text-secondary);
 }
 
 /* Creator Spotlight */
 .creator-card {
+  max-width: 780px;
+  margin: 48px auto;
+  background: #121715;
+  border: 1px solid #1F2925;
+  border-radius: 16px;
+  padding: 28px 32px;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
-  padding: 26px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, var(--bg-surface), #0E1512);
-  border: 1px solid var(--border-strong);
+  gap: 24px;
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
 }
 
 .creator-info {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 20px;
   flex: 1 1 320px;
 }
 
 .creator-avatar {
-  width: 60px;
-  height: 60px;
-  border-radius: 12px;
+  width: 84px;
+  height: 84px;
+  border-radius: 14px;
+  object-fit: cover;
   mix-blend-mode: lighten;
   flex-shrink: 0;
 }
@@ -1011,5 +1038,17 @@ html[dir="rtl"] .hero-copy h1 {
   }
   .nav-links a:not(.nav-cta) {
     display: none;
+  }
+  .creator-card {
+    padding: 22px;
+    margin: 24px auto;
+  }
+  .creator-info {
+    flex-direction: column;
+    text-align: center;
+  }
+  .creator-actions {
+    width: 100%;
+    justify-content: center;
   }
 }
