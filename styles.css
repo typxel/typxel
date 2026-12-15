@@ -526,6 +526,32 @@ code {
   gap: 14px;
 }
 
+.gallery-more-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.gallery-more-btn {
+  height: 40px;
+  padding: 0 22px;
+  border-radius: 10px;
+  background: #121715;
+  border: 1px solid #1F2925;
+  color: var(--text-primary);
+  font-size: 13px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.gallery-more-btn:hover {
+  border-color: #00E676;
+  color: #00E676;
+  box-shadow: 0 0 16px rgba(0, 230, 118, 0.14);
+  transform: translateY(-1px);
+}
+
 .gallery-card {
   background: var(--bg-surface);
   border: 1px solid var(--border-subtle);

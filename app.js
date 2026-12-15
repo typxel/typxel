@@ -1,14 +1,16 @@
 (function () {
   "use strict";
 
-  const FALLBACK_PRESETS = [{"id":"01-slide-text","originalName":"01  Slide text.ffx","displayName":"01 Slide text","categories":["FX"],"thumbPath":"previews/thumbs/01  Slide text.png","videoPath":"previews/videos/01  Slide text.webm"},{"id":"02-text-by-text","originalName":"02 Text by Text.ffx","displayName":"02 Text by Text","categories":["General"],"thumbPath":"previews/thumbs/02 Text by Text.png","videoPath":"previews/videos/02 Text by Text.webm"},{"id":"03-slide-down-by-word","originalName":"03 Slide down by word.ffx","displayName":"03 Slide down by word","categories":["FX","Slide"],"thumbPath":"previews/thumbs/03 Slide down by word.png","videoPath":"previews/videos/03 Slide down by word.webm"},{"id":"04-bounce-text","originalName":"04 Bounce text.ffx","displayName":"04 Bounce text","categories":["Slide"],"thumbPath":"previews/thumbs/04 Bounce text.png","videoPath":"previews/videos/04 Bounce text.webm"},{"id":"05-flicker-text","originalName":"05 Flicker text.ffx","displayName":"05 Flicker text","categories":["Fade"],"thumbPath":"previews/thumbs/05 Flicker text.png","videoPath":"previews/videos/05 Flicker text.webm"},{"id":"06-down-fathy","originalName":"06  Down_fathy.ffx","displayName":"06 Down_fathy","categories":["FX","Tracking / Blur"],"thumbPath":"previews/thumbs/06  Down_fathy.png","videoPath":"previews/videos/06  Down_fathy.webm"},{"id":"07-left-fathy","originalName":"07 Left_fathy.ffx","displayName":"07 Left_fathy","categories":["FX","Tracking / Blur"],"thumbPath":"previews/thumbs/07 Left_fathy.png","videoPath":"previews/videos/07 Left_fathy.webm"},{"id":"08-rotate-blur","originalName":"08 Rotate Blur.ffx","displayName":"08 Rotate Blur","categories":["FX","Tracking / Blur","Slide","3D / Rotate","Fade"],"thumbPath":"previews/thumbs/08 Rotate Blur.png","videoPath":"previews/videos/08 Rotate Blur.webm"},{"id":"09-blur-and-fade-in","originalName":"09 Blur and Fade In.ffx","displayName":"09 Blur and Fade In","categories":["FX","Tracking / Blur","Slide","3D / Rotate","Fade"],"thumbPath":"previews/thumbs/09 Blur and Fade In.png","videoPath":"previews/videos/09 Blur and Fade In.webm"},{"id":"10-blur-in-by-word","originalName":"10 Blur In By Word.ffx","displayName":"10 Blur In By Word","categories":["Slide"],"thumbPath":"previews/thumbs/10 Blur In By Word.png","videoPath":"previews/videos/10 Blur In By Word.webm"},{"id":"bottom-wave-bounce-in-out-preset-05","originalName":"Bottom Wave Bounce In_Out (Preset 05).ffx","displayName":"Bottom Wave Bounce In_Out (Preset 05)","categories":["General"],"thumbPath":"previews/thumbs/Bottom Wave Bounce In_Out (Preset 05).png","videoPath":"previews/videos/Bottom Wave Bounce In_Out (Preset 05).webm"},{"id":"preset-01","originalName":"Preset 01.ffx","displayName":"Preset 01","categories":["General"],"thumbPath":"previews/thumbs/Preset 01.png","videoPath":"previews/videos/Preset 01.webm"},{"id":"preset-02","originalName":"Preset 02.ffx","displayName":"Preset 02","categories":["General"],"thumbPath":"previews/thumbs/Preset 02.png","videoPath":"previews/videos/Preset 02.webm"},{"id":"preset-03","originalName":"Preset 03.ffx","displayName":"Preset 03","categories":["General"],"thumbPath":"previews/thumbs/Preset 03.png","videoPath":"previews/videos/Preset 03.webm"},{"id":"preset-04","originalName":"Preset 04.ffx","displayName":"Preset 04","categories":["General"],"thumbPath":"previews/thumbs/Preset 04.png","videoPath":"previews/videos/Preset 04.webm"},{"id":"preset-05","originalName":"Preset 05.ffx","displayName":"Preset 05","categories":["General"],"thumbPath":"previews/thumbs/Preset 05.png","videoPath":"previews/videos/Preset 05.webm"},{"id":"preset-06","originalName":"Preset 06.ffx","displayName":"Preset 06","categories":["General"],"thumbPath":"previews/thumbs/Preset 06.png","videoPath":"previews/videos/Preset 06.webm"},{"id":"preset-07","originalName":"Preset 07.ffx","displayName":"Preset 07","categories":["General"],"thumbPath":"previews/thumbs/Preset 07.png","videoPath":"previews/videos/Preset 07.webm"},{"id":"preset-08","originalName":"Preset 08.ffx","displayName":"Preset 08","categories":["General"],"thumbPath":"previews/thumbs/Preset 08.png","videoPath":"previews/videos/Preset 08.webm"},{"id":"preset-09","originalName":"Preset 09.ffx","displayName":"Preset 09","categories":["General"],"thumbPath":"previews/thumbs/Preset 09.png","videoPath":"previews/videos/Preset 09.webm"},{"id":"preset-10","originalName":"Preset 10.ffx","displayName":"Preset 10","categories":["General"],"thumbPath":"previews/thumbs/Preset 10.png","videoPath":"previews/videos/Preset 10.webm"},{"id":"scale-bounce-in-out-preset-04","originalName":"Scale Bounce In_Out (Preset 04).ffx","displayName":"Scale Bounce In_Out (Preset 04)","categories":["General"],"thumbPath":"previews/thumbs/Scale Bounce In_Out (Preset 04).png","videoPath":"previews/videos/Scale Bounce In_Out (Preset 04).webm"},{"id":"scale-rotate-bounce-in-out-preset-02","originalName":"Scale_Rotate Bounce In_Out (Preset 02).ffx","displayName":"Scale_Rotate Bounce In_Out (Preset 02)","categories":["General"],"thumbPath":"previews/thumbs/Scale_Rotate Bounce In_Out (Preset 02).png","videoPath":"previews/videos/Scale_Rotate Bounce In_Out (Preset 02).webm"},{"id":"scale-skew-bounce-in-out-preset-03","originalName":"Scale_Skew Bounce In_Out (Preset 03).ffx","displayName":"Scale_Skew Bounce In_Out (Preset 03)","categories":["General"],"thumbPath":"previews/thumbs/Scale_Skew Bounce In_Out (Preset 03).png","videoPath":"previews/videos/Scale_Skew Bounce In_Out (Preset 03).webm"},{"id":"top-wave-bounce-in-out-preset-01","originalName":"Top Wave Bounce In_Out (Preset 01).ffx","displayName":"Top Wave Bounce In_Out (Preset 01)","categories":["General"],"thumbPath":"previews/thumbs/Top Wave Bounce In_Out (Preset 01).png","videoPath":"previews/videos/Top Wave Bounce In_Out (Preset 01).webm"}];
+  const FALLBACK_PRESETS = [{"id":"01-slide-text","originalName":"01  Slide text.ffx","displayName":"01 Slide text","categories":["FX"],"thumbPath":"previews/thumbs/01  Slide text.png","videoPath":"previews/videos/01  Slide text.webm"},{"id":"02-text-by-text","originalName":"02 Text by Text.ffx","displayName":"02 Text by Text","categories":["General"],"thumbPath":"previews/thumbs/02 Text by Text.png","videoPath":"previews/videos/02 Text by Text.webm"},{"id":"03-slide-down-by-word","originalName":"03 Slide down by word.ffx","displayName":"03 Slide down by word","categories":["FX","Slide"],"thumbPath":"previews/thumbs/03 Slide down by word.png","videoPath":"previews/videos/03 Slide down by word.webm"},{"id":"04-bounce-text","originalName":"04 Bounce text.ffx","displayName":"04 Bounce text","categories":["Slide"],"thumbPath":"previews/thumbs/04 Bounce text.png","videoPath":"previews/videos/04 Bounce text.webm"},{"id":"05-flicker-text","originalName":"05 Flicker text.ffx","displayName":"05 Flicker text","categories":["Fade"],"thumbPath":"previews/thumbs/05 Flicker text.png","videoPath":"previews/videos/05 Flicker text.webm"},{"id":"06-down-fathy","originalName":"06  Down_fathy.ffx","displayName":"06 Down_fathy","categories":["FX","Tracking / Blur"],"thumbPath":"previews/thumbs/06  Down_fathy.png","videoPath":"previews/videos/06  Down_fathy.webm"},{"id":"07-left-fathy","originalName":"07 Left_fathy.ffx","displayName":"07 Left_fathy","categories":["FX","Tracking / Blur"],"thumbPath":"previews/thumbs/07 Left_fathy.png","videoPath":"previews/videos/07 Left_fathy.webm"},{"id":"08-rotate-blur","originalName":"08 Rotate Blur.ffx","displayName":"08 Rotate Blur","categories":["FX","Tracking / Blur","Slide","3D / Rotate","Fade"],"thumbPath":"previews/thumbs/08 Rotate Blur.png","videoPath":"previews/videos/08 Rotate Blur.webm"},{"id":"09-blur-and-fade-in","originalName":"09 Blur and Fade In.ffx","displayName":"09 Blur and Fade In","categories":["FX","Tracking / Blur","Slide","3D / Rotate","Fade"],"thumbPath":"previews/thumbs/09 Blur and Fade In.png","videoPath":"previews/videos/09 Blur and Fade In.webm"},{"id":"10-blur-in-by-word","originalName":"10 Blur In By Word.ffx","displayName":"10 Blur In By Word","categories":["Slide"],"thumbPath":"previews/thumbs/10 Blur In By Word.png","videoPath":"previews/videos/10 Blur In By Word.webm"}];
 
   const LANG_STORAGE_KEY = "typxel_site_lang";
+  const GALLERY_INITIAL_LIMIT = 8;
   let currentLang = "en";
   let currentVersion = "1.2.0";
   let allPresets = FALLBACK_PRESETS.slice();
   let galleryCategory = "All";
   let gallerySearch = "";
+  let galleryExpanded = false;
 
   const TRANSLATIONS = {
     en: {
@@ -38,6 +40,8 @@
       gallery_title: "Live Presets Library",
       gallery_sub: "Browse every preset included in Typxel—hover any card to preview the animation.",
       gallery_search_placeholder: "Search presets...",
+      show_all: (n) => `Show All (${n})`,
+      show_less: "Show Less",
       features_title: "Built for motion designers",
       features_sub: "Designed to stay out of your way and keep After Effects fast.",
       feat1_title: "Instant Hover Previews",
@@ -107,6 +111,8 @@
       gallery_title: "مكتبة التأثيرات المباشرة",
       gallery_sub: "استعرض جميع التأثيرات المتوفرة في Typxel — مرّر فوق أي بطاقة لمشاهدة الحركة.",
       gallery_search_placeholder: "ابحث عن تأثير...",
+      show_all: (n) => `عرض الكل (${n})`,
+      show_less: "عرض أقل",
       features_title: "صُمّم لمصممي الموشن جرافيك",
       features_sub: "واجهة خفيفة تحافظ على سرعة After Effects وتختصر وقتك.",
       feat1_title: "معاينة فورية عند التمرير",
@@ -159,6 +165,8 @@
   const galleryGrid = document.getElementById("galleryGrid");
   const galleryPills = document.getElementById("galleryPills");
   const gallerySearchInput = document.getElementById("presetSearchInput");
+  const galleryMoreWrap = document.getElementById("galleryMoreWrap");
+  const galleryMoreBtn = document.getElementById("galleryMoreBtn");
   const copySiteLinkBtn = document.getElementById("copySiteLinkBtn");
   const siteToast = document.getElementById("siteToast");
 
@@ -280,6 +288,7 @@
       btn.textContent = c === "All" ? TRANSLATIONS[currentLang].pill_all : c;
       btn.addEventListener("click", () => {
         galleryCategory = c;
+        galleryExpanded = false;
         renderGalleryPills();
         renderGalleryGrid();
       });
@@ -302,9 +311,14 @@
       })
       .sort((a, b) => naturalCompare(a.originalName || a.displayName, b.originalName || b.displayName));
 
+    const visible =
+      !galleryExpanded && filtered.length > GALLERY_INITIAL_LIMIT
+        ? filtered.slice(0, GALLERY_INITIAL_LIMIT)
+        : filtered;
+
     galleryGrid.innerHTML = "";
     const frag = document.createDocumentFragment();
-    for (const p of filtered) {
+    for (const p of visible) {
       const card = document.createElement("article");
       card.className = "gallery-card";
 
@@ -331,6 +345,17 @@
       frag.appendChild(card);
     }
     galleryGrid.appendChild(frag);
+
+    if (galleryMoreWrap && galleryMoreBtn) {
+      if (filtered.length > GALLERY_INITIAL_LIMIT) {
+        galleryMoreWrap.classList.remove("hidden");
+        galleryMoreBtn.textContent = galleryExpanded
+          ? TRANSLATIONS[currentLang].show_less
+          : TRANSLATIONS[currentLang].show_all(filtered.length);
+      } else {
+        galleryMoreWrap.classList.add("hidden");
+      }
+    }
   }
 
   function applyLanguage(lang) {
@@ -366,6 +391,7 @@
     if (heroDownloadLabel) heroDownloadLabel.textContent = dict.hero_download(currentVersion);
 
     renderGalleryPills();
+    renderGalleryGrid();
 
     try {
       localStorage.setItem(LANG_STORAGE_KEY, currentLang);
@@ -413,6 +439,14 @@
   if (gallerySearchInput) {
     gallerySearchInput.addEventListener("input", () => {
       gallerySearch = gallerySearchInput.value;
+      galleryExpanded = false;
+      renderGalleryGrid();
+    });
+  }
+
+  if (galleryMoreBtn) {
+    galleryMoreBtn.addEventListener("click", () => {
+      galleryExpanded = !galleryExpanded;
       renderGalleryGrid();
     });
   }
