@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "message": "Initial release",
-  "updateZipUrl": "",
-  "zxpUrl": "https://YOUR_GITHUB_USERNAME.github.io/typxel/downloads/Typxel-v1.0.0.zxp"
+  "version": "1.1.0",
+  "message": "تم إضافة بريستس تكست جديدة",
+  "updateZipUrl": "https://typxel.github.io/typxel/downloads/typxel-update-v1.1.0.zip",
+  "zxpUrl": "https://typxel.github.io/typxel/downloads/Typxel-v1.1.0.zxp"
 }
