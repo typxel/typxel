@@ -17,13 +17,15 @@
       <a href="#" class="brand">
         <img src="assets/logo.png" alt="Typxel Logo" class="brand-logo" />
         <span class="brand-name">TYPXEL</span>
-        <span id="siteVersionBadge" class="version-pill">v1.0.0</span>
+        <span id="siteVersionBadge" class="version-pill">v1.2.0</span>
       </a>
       <nav class="nav-links">
+        <a href="#gallery" data-i18n="nav_gallery">Presets</a>
         <a href="#features" data-i18n="nav_features">Features</a>
         <a href="#install" data-i18n="nav_install">Install</a>
+        <a href="#faq" data-i18n="nav_faq">FAQ</a>
         <button id="langToggleBtn" class="lang-toggle" type="button" aria-label="Switch language">عربي</button>
-        <a id="headerDownloadLink" href="./downloads/Typxel-v1.0.0.zxp" class="nav-cta" data-i18n="nav_download" download>Download</a>
+        <a id="headerDownloadLink" href="./downloads/Typxel-v1.2.0.zxp" class="nav-cta" data-i18n="nav_download" download>Download</a>
       </nav>
     </div>
   </header>
@@ -43,31 +45,52 @@
           </div>
 
           <div class="hero-eyebrow" data-i18n="hero_eyebrow">Adobe After Effects CEP Extension</div>
+
+          <!-- Latest Update Pill (synced from version.json) -->
+          <div id="latestUpdatePill" class="latest-update-pill">
+            <span class="update-pill-label" data-i18n="latest_update_label">Latest Update</span>
+            <span id="latestUpdateMsg" class="update-pill-msg">v1.2.0</span>
+          </div>
+
           <h1 data-i18n-html="hero_title">Browse &amp; apply text presets in <span class="accent-text">zero lag</span>.</h1>
           <p class="hero-sub" data-i18n-html="hero_sub">
             Typxel turns your <code>.ffx</code> text animation library into a sleek, searchable visual browser inside After Effects—with instant hover previews, smart auto-tagging, safe text preservation, and automatic OTA updates.
           </p>
           <div class="hero-actions">
-            <a id="heroDownloadBtn" href="./downloads/Typxel-v1.0.0.zxp" class="btn-primary" download>
-              <span id="heroDownloadLabel">Download Typxel v1.0.0 (.zxp)</span>
+            <a id="heroDownloadBtn" href="./downloads/Typxel-v1.2.0.zxp" class="btn-primary" download>
+              <span id="heroDownloadLabel">Download Typxel v1.2.0 (.zxp)</span>
             </a>
             <a href="#install" class="btn-secondary" data-i18n="hero_guide_btn">Installation Guide</a>
           </div>
           <p class="hero-meta" data-i18n="hero_meta">Windows &amp; macOS &bull; After Effects CC 2019+ &bull; Single-click ZXP install</p>
         </div>
 
-        <!-- Interactive Panel Showcase -->
+        <!-- Interactive Panel Showcase + Live Text Playground -->
         <div class="panel-mockup" aria-label="Interactive Typxel Panel Preview">
           <div class="mockup-topbar">
             <div class="mockup-brand">
               <img src="assets/logo.png" alt="" class="mockup-logo" />
               <span>TYPXEL</span>
-              <span id="mockupVersionBadge" class="mockup-ver">v1.0.0</span>
+              <span id="mockupVersionBadge" class="mockup-ver">v1.2.0</span>
             </div>
             <div class="mockup-toggle">
               <span class="toggle-dot"></span>
               <span data-i18n="mockup_autocreate">Auto-create Text</span>
             </div>
+          </div>
+
+          <!-- Compact Live Text Playground -->
+          <div class="playground-bar">
+            <input
+              id="playgroundInput"
+              class="playground-input"
+              type="text"
+              maxlength="24"
+              placeholder="Type your text..."
+              data-i18n-placeholder="playground_placeholder"
+              autocomplete="off"
+            />
+            <span id="playgroundStage" class="playground-stage anim-slide">TYPXEL</span>
           </div>
 
           <div class="mockup-pills" id="showcasePills">
@@ -79,8 +102,34 @@
           </div>
 
           <div class="mockup-grid" id="showcaseGrid"></div>
-          <div class="mockup-caption" data-i18n="mockup_caption">Interactive preview — click any category pill above</div>
+          <div class="mockup-caption" data-i18n="mockup_caption">Hover any card to play its real .webm animation preview</div>
         </div>
+      </div>
+    </section>
+
+    <!-- Live Presets Gallery Grid -->
+    <section id="gallery" class="gallery-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="gallery_title">Live Presets Library</h2>
+          <p data-i18n="gallery_sub">Browse every preset included in Typxel—hover any card to preview the animation.</p>
+        </div>
+
+        <div class="gallery-controls">
+          <div class="gallery-search-wrap">
+            <input
+              id="gallerySearchInput"
+              class="gallery-search"
+              type="text"
+              placeholder="Search presets..."
+              data-i18n-placeholder="gallery_search_placeholder"
+              autocomplete="off"
+            />
+          </div>
+          <div id="galleryPills" class="gallery-pills"></div>
+        </div>
+
+        <div id="galleryGrid" class="gallery-grid"></div>
       </div>
     </section>
 
@@ -132,7 +181,7 @@
           <div class="step-card">
             <span class="step-num">01</span>
             <h3 data-i18n="step1_title">Download .zxp</h3>
-            <p id="step1Desc" data-i18n-html="step1_desc">Click the download button above to grab <code>Typxel-v1.0.0.zxp</code>.</p>
+            <p id="step1Desc" data-i18n-html="step1_desc">Click the download button above to grab <code>Typxel-v1.2.0.zxp</code>.</p>
           </div>
 
           <div class="step-card">
@@ -149,6 +198,58 @@
         </div>
       </div>
     </section>
+
+    <!-- FAQ Accordion -->
+    <section id="faq" class="faq-section">
+      <div class="container">
+        <div class="section-head">
+          <h2 data-i18n="faq_title">Frequently Asked Questions</h2>
+          <p data-i18n="faq_sub">Everything you need to know about Typxel.</p>
+        </div>
+
+        <div class="faq-list">
+          <details class="faq-item" open>
+            <summary data-i18n="faq1_q">Which After Effects versions &amp; operating systems are supported?</summary>
+            <p data-i18n="faq1_a">Typxel supports Adobe After Effects CC 2019 through 2026+ on both Windows and macOS.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq2_q">How does one-click installation with ZXPInstaller work?</summary>
+            <p data-i18n="faq2_a">Just download the signed .zxp file and drag it onto ZXPInstaller. No registry edits, terminal commands, or manual folder copying are needed.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq3_q">How do automatic In-App OTA updates work?</summary>
+            <p data-i18n="faq3_a">Whenever new presets or improvements are released, Typxel shows an emerald banner inside the panel. Click "Install Update" and it downloads and extracts the new presets automatically without reinstalling the extension.</p>
+          </details>
+
+          <details class="faq-item">
+            <summary data-i18n="faq4_q">Will applying a preset overwrite my existing text?</summary>
+            <p data-i18n="faq4_a">Never. Typxel snapshots your layer's Source Text before applying any .ffx file and restores your exact words immediately afterward while keeping all animators and effects intact.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- Creator Spotlight & Share Bar -->
+    <section id="creator" class="creator-section">
+      <div class="container">
+        <div class="creator-card">
+          <div class="creator-info">
+            <img src="assets/logo.png" alt="Hady.Project" class="creator-avatar" />
+            <div>
+              <div class="creator-badge" data-i18n="creator_badge">Creator Spotlight</div>
+              <h3 dir="ltr">Hady.Project</h3>
+              <p data-i18n="creator_desc">Built by Hady.Project to give After Effects motion designers an ultra-fast, distraction-free preset workflow.</p>
+            </div>
+          </div>
+          <div class="creator-actions">
+            <a href="https://www.instagram.com/hady.project/" target="_blank" rel="noopener noreferrer" class="btn-primary" data-i18n="creator_follow">Follow on Instagram</a>
+            <button id="copySiteLinkBtn" type="button" class="btn-secondary" data-i18n="copy_link_btn">Copy Website Link</button>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="site-footer">
@@ -160,6 +261,8 @@
       </span>
     </div>
   </footer>
+
+  <div id="siteToast" class="site-toast hidden" role="status" aria-live="polite"></div>
 
   <script src="app.js"></script>
 </body>
