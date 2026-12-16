@@ -1,6 +1,6 @@
 {
-  "version": "1.6.0",
-  "message": "Removed static gradient presets",
-  "updateZipUrl": "https://typxel.github.io/typxel/downloads/typxel-update-v1.6.0.zip",
-  "zxpUrl": "https://typxel.github.io/typxel/downloads/Typxel-v1.6.0.zxp"
+  "version": "1.7.0",
+  "message": "Removed duplicate animations",
+  "updateZipUrl": "https://typxel.github.io/typxel/downloads/typxel-update-v1.7.0.zip",
+  "zxpUrl": "https://typxel.github.io/typxel/downloads/Typxel-v1.7.0.zxp"
 }
