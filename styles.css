@@ -467,6 +467,144 @@ code {
   background: #070A09;
 }
 
+/* By the Numbers Stats Strip */
+.stats-section {
+  padding: 28px 0;
+  border-bottom: 1px solid var(--border-subtle);
+  background: #0B0F0E;
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.stat-card {
+  background: #121715;
+  border: 1px solid #1F2925;
+  border-radius: 12px;
+  padding: 18px 16px;
+  text-align: center;
+  transition: border-color 150ms ease, transform 150ms ease;
+}
+
+.stat-card:hover {
+  border-color: #00E676;
+  transform: translateY(-2px);
+}
+
+.stat-value {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 26px;
+  font-weight: 700;
+  color: #00E676;
+  line-height: 1.15;
+  margin-bottom: 6px;
+  text-shadow: 0 0 14px rgba(0, 230, 118, 0.22);
+}
+
+.stat-label {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+@media (max-width: 780px) {
+  .stats-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Latest Updates / Changelog Section */
+.updates-section {
+  padding: 68px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.changelog-list {
+  max-width: 780px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.changelog-card {
+  background: #121715;
+  border: 1px solid #1F2925;
+  border-radius: 14px;
+  padding: 24px 26px;
+  transition: border-color 150ms ease;
+}
+
+.changelog-card.is-latest {
+  border-color: rgba(0, 230, 118, 0.35);
+  box-shadow: 0 0 24px rgba(0, 230, 118, 0.06);
+}
+
+.changelog-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.changelog-title-group {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.changelog-ver {
+  font-family: "Space Grotesk", "Inter", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  direction: ltr;
+}
+
+.changelog-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.changelog-badge {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: 99px;
+  background: #00E676;
+  color: #05140C;
+  box-shadow: 0 0 12px rgba(0, 230, 118, 0.4);
+}
+
+.changelog-date {
+  font-size: 12px;
+  color: var(--text-muted);
+  direction: ltr;
+}
+
+.changelog-items {
+  margin: 0;
+  padding-inline-start: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: 13.5px;
+}
+
+.changelog-items li::marker {
+  color: #00E676;
+}
+
 /* Live Presets Gallery Section */
 .gallery-section,
 .faq-section,

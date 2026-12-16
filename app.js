@@ -3,11 +3,33 @@
 
   const FALLBACK_PRESETS = [{"id":"01-slide-text","originalName":"01  Slide text.ffx","displayName":"01 Slide text","categories":["FX"],"thumbPath":"previews/thumbs/01  Slide text.png","videoPath":"previews/videos/01  Slide text.webm"},{"id":"02-text-by-text","originalName":"02 Text by Text.ffx","displayName":"02 Text by Text","categories":["General"],"thumbPath":"previews/thumbs/02 Text by Text.png","videoPath":"previews/videos/02 Text by Text.webm"},{"id":"03-slide-down-by-word","originalName":"03 Slide down by word.ffx","displayName":"03 Slide down by word","categories":["FX","Slide"],"thumbPath":"previews/thumbs/03 Slide down by word.png","videoPath":"previews/videos/03 Slide down by word.webm"},{"id":"04-bounce-text","originalName":"04 Bounce text.ffx","displayName":"04 Bounce text","categories":["Slide"],"thumbPath":"previews/thumbs/04 Bounce text.png","videoPath":"previews/videos/04 Bounce text.webm"},{"id":"05-flicker-text","originalName":"05 Flicker text.ffx","displayName":"05 Flicker text","categories":["Fade"],"thumbPath":"previews/thumbs/05 Flicker text.png","videoPath":"previews/videos/05 Flicker text.webm"},{"id":"06-down-fathy","originalName":"06  Down_fathy.ffx","displayName":"06 Down_fathy","categories":["FX","Tracking / Blur"],"thumbPath":"previews/thumbs/06  Down_fathy.png","videoPath":"previews/videos/06  Down_fathy.webm"},{"id":"07-left-fathy","originalName":"07 Left_fathy.ffx","displayName":"07 Left_fathy","categories":["FX","Tracking / Blur"],"thumbPath":"previews/thumbs/07 Left_fathy.png","videoPath":"previews/videos/07 Left_fathy.webm"},{"id":"08-rotate-blur","originalName":"08 Rotate Blur.ffx","displayName":"08 Rotate Blur","categories":["FX","Tracking / Blur","Slide","3D / Rotate","Fade"],"thumbPath":"previews/thumbs/08 Rotate Blur.png","videoPath":"previews/videos/08 Rotate Blur.webm"},{"id":"09-blur-and-fade-in","originalName":"09 Blur and Fade In.ffx","displayName":"09 Blur and Fade In","categories":["FX","Tracking / Blur","Slide","3D / Rotate","Fade"],"thumbPath":"previews/thumbs/09 Blur and Fade In.png","videoPath":"previews/videos/09 Blur and Fade In.webm"},{"id":"10-blur-in-by-word","originalName":"10 Blur In By Word.ffx","displayName":"10 Blur In By Word","categories":["Slide"],"thumbPath":"previews/thumbs/10 Blur In By Word.png","videoPath":"previews/videos/10 Blur In By Word.webm"}];
 
+  const FALLBACK_CHANGELOG = [
+    {
+      version: "1.0.0",
+      date: "2026-12-16",
+      title_en: "Official Public Launch",
+      title_ar: "الإصدار الرسمي الأول",
+      items_en: [
+        "Curated library of 145+ categorized text animation presets (Slide, Bounce, Blur, 3D, Tracking, Fade).",
+        "Instant zero-lag hover video previews with minimal memory footprint.",
+        "One-click preset application with automatic Source Text preservation.",
+        "Built-in In-App OTA update system for future preset drops."
+      ],
+      items_ar: [
+        "مكتبة تضم أكثر من 145 حركة نصوص احترافية مصنفة بدقة (Slide, Bounce, Blur, 3D, Tracking, Fade).",
+        "معاينة فورية بالفيديو عند تمرير الماوس بدون أي بطء أو استهلاك للرامات.",
+        "تطبيق الحركات بنقرة واحدة مع حماية النص الأصلي تلقائياً.",
+        "نظام تحديثات تلقائية داخل الإضافة (OTA) لإضافة حركات جديدة باستمرار."
+      ]
+    }
+  ];
+
   const LANG_STORAGE_KEY = "typxel_site_lang";
   const GALLERY_INITIAL_LIMIT = 8;
   let currentLang = "en";
-  let currentVersion = "1.2.0";
+  let currentVersion = "1.0.0";
   let allPresets = FALLBACK_PRESETS.slice();
+  let changelogData = FALLBACK_CHANGELOG.slice();
   let galleryCategory = "All";
   let gallerySearch = "";
   let galleryExpanded = false;
@@ -19,13 +41,21 @@
       nav_gallery: "Presets",
       nav_features: "Features",
       nav_install: "Install",
+      nav_updates: "Updates",
       nav_faq: "FAQ",
       nav_download: "Download",
       hero_eyebrow: "Adobe After Effects CEP Extension",
       latest_update_label: "Latest Update",
       hero_title: 'Browse &amp; apply text presets in <span class="accent-text">zero lag</span>.',
       hero_sub:
-        "Typxel turns your <code>.ffx</code> text animation library into a sleek, searchable visual browser inside After Effects—with instant hover previews, smart auto-tagging, safe text preservation, and automatic OTA updates.",
+        "A curated library of 145+ ready-to-use text animation presets right inside After Effects — preview animations instantly and apply them in one click to speed up your workflow with zero lag.",
+      stat1_label: "Ready Text Presets",
+      stat2_label: "Smart Motion Categories",
+      stat3_label: "Zero-Lag Instant Apply",
+      stat4_label: "Free + Auto OTA Updates",
+      updates_title: "Latest Updates",
+      updates_sub: "Release history and new preset drops for Typxel.",
+      badge_latest: "LATEST",
       hero_download: (v) => `Download Typxel v${v} (.zxp)`,
       hero_guide_btn: "Installation Guide",
       hero_meta: "Windows & macOS • After Effects CC 2019+ • Single-click ZXP install",
@@ -90,13 +120,21 @@
       nav_gallery: "التأثيرات",
       nav_features: "المميزات",
       nav_install: "التثبيت",
+      nav_updates: "التحديثات",
       nav_faq: "الأسئلة",
       nav_download: "تحميل",
       hero_eyebrow: "إضافة CEP لبرنامج Adobe After Effects",
       latest_update_label: "آخر تحديث",
       hero_title: 'تصفح وطبّق حركات النصوص <span class="accent-text">بلا أي بطء</span>.',
       hero_sub:
-        "يحوّل Typxel مكتبة ملفات <code>.ffx</code> الخاصة بك إلى متصفح بصري سريع وقابل للبحث داخل After Effects — مع معاينة فورية عند التمرير، وتصنيف ذكي تلقائي، وحماية النص الأصلي، وتحديثات تلقائية داخل الإضافة.",
+        "مكتبة متكاملة تضم أكثر من 145 حركة نصوص جاهزة داخل After Effects — عاين أي حركة فوراً، وطبّقها بنقرة واحدة لتسريع شغلك وإخراج أنيميشن احترافي في ثوانٍ بدون أي بطء.",
+      stat1_label: "حركة نصوص جاهزة",
+      stat2_label: "تصنيفات ذكية للحركات",
+      stat3_label: "تطبيق فوري بدون بطء",
+      stat4_label: "مجاني مع تحديثات تلقائية",
+      updates_title: "آخر التحديثات",
+      updates_sub: "سجل الإصدارات وإضافات الحركات الجديدة في Typxel.",
+      badge_latest: "الأحدث",
       hero_download: (v) => `تحميل Typxel v${v} (.zxp)`,
       hero_guide_btn: "دليل التثبيت",
       hero_meta: "Windows و macOS • يدعم After Effects CC 2019+ • تثبيت بنقرة واحدة عبر ZXP",
@@ -167,6 +205,7 @@
   const gallerySearchInput = document.getElementById("presetSearchInput");
   const galleryMoreWrap = document.getElementById("galleryMoreWrap");
   const galleryMoreBtn = document.getElementById("galleryMoreBtn");
+  const changelogList = document.getElementById("changelogList");
   const copySiteLinkBtn = document.getElementById("copySiteLinkBtn");
   const siteToast = document.getElementById("siteToast");
 
@@ -392,10 +431,46 @@
 
     renderGalleryPills();
     renderGalleryGrid();
+    renderChangelog();
 
     try {
       localStorage.setItem(LANG_STORAGE_KEY, currentLang);
     } catch (_) {}
+  }
+
+  function renderChangelog() {
+    if (!changelogList) return;
+    const entries = Array.isArray(changelogData) && changelogData.length > 0 ? changelogData : FALLBACK_CHANGELOG;
+    const isAr = currentLang === "ar";
+    const latestLabel = TRANSLATIONS[currentLang].badge_latest;
+
+    changelogList.innerHTML = entries
+      .map((entry, idx) => {
+        const title = isAr
+          ? entry.title_ar || entry.title_en || entry.title || ""
+          : entry.title_en || entry.title_ar || entry.title || "";
+        const items = isAr
+          ? entry.items_ar || entry.items_en || entry.items || []
+          : entry.items_en || entry.items_ar || entry.items || [];
+        const badgeHtml = idx === 0 ? `<span class="changelog-badge">${escapeHtml(latestLabel)}</span>` : "";
+        const dateHtml = entry.date ? `<span class="changelog-date">${escapeHtml(entry.date)}</span>` : "";
+        const itemsHtml = items.map((li) => `<li>${escapeHtml(li)}</li>`).join("");
+
+        return `
+          <article class="changelog-card${idx === 0 ? " is-latest" : ""}">
+            <div class="changelog-header">
+              <div class="changelog-title-group">
+                <span class="changelog-ver">v${escapeHtml(entry.version)}</span>
+                <span class="changelog-title">— ${escapeHtml(title)}</span>
+                ${badgeHtml}
+              </div>
+              ${dateHtml}
+            </div>
+            <ul class="changelog-items">${itemsHtml}</ul>
+          </article>
+        `;
+      })
+      .join("");
   }
 
   function spawnPixelParticles() {
@@ -519,6 +594,9 @@
       if (headerLink) headerLink.href = relZxp;
       if (latestMsg && data.message) {
         latestMsg.textContent = `v${currentVersion} — ${data.message}`;
+      }
+      if (Array.isArray(data.changelog) && data.changelog.length > 0) {
+        changelogData = data.changelog;
       }
 
       applyLanguage(currentLang);

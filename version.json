@@ -1,6 +1,26 @@
 {
-  "version": "1.7.0",
-  "message": "Removed duplicate animations",
-  "updateZipUrl": "https://typxel.github.io/typxel/downloads/typxel-update-v1.7.0.zip",
-  "zxpUrl": "https://typxel.github.io/typxel/downloads/Typxel-v1.7.0.zxp"
+  "version": "1.0.0",
+  "message": "Official Launch — 145+ Ready Text Presets",
+  "updateZipUrl": "https://typxel.github.io/typxel/downloads/typxel-update-v1.0.0.zip",
+  "zxpUrl": "https://typxel.github.io/typxel/downloads/Typxel-v1.0.0.zxp",
+  "changelog": [
+    {
+      "version": "1.0.0",
+      "date": "2026-12-16",
+      "title_en": "Official Public Launch",
+      "title_ar": "الإصدار الرسمي الأول",
+      "items_en": [
+        "Curated library of 145+ categorized text animation presets (Slide, Bounce, Blur, 3D, Tracking, Fade).",
+        "Instant zero-lag hover video previews with minimal memory footprint.",
+        "One-click preset application with automatic Source Text preservation.",
+        "Built-in In-App OTA update system for future preset drops."
+      ],
+      "items_ar": [
+        "مكتبة تضم أكثر من 145 حركة نصوص احترافية مصنفة بدقة (Slide, Bounce, Blur, 3D, Tracking, Fade).",
+        "معاينة فورية بالفيديو عند تمرير الماوس بدون أي بطء أو استهلاك للرامات.",
+        "تطبيق الحركات بنقرة واحدة مع حماية النص الأصلي تلقائياً.",
+        "نظام تحديثات تلقائية داخل الإضافة (OTA) لإضافة حركات جديدة باستمرار."
+      ]
+    }
+  ]
 }
