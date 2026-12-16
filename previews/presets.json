@@ -119,5 +119,49 @@
     ],
     "thumbPath": "previews/thumbs/10 Blur In By Word.png",
     "videoPath": "previews/videos/10 Blur In By Word.webm"
+  },
+  {
+    "id": "text-animation-1",
+    "originalName": "Text Animation 1.ffx",
+    "displayName": "Text Animation 1",
+    "filePath": "presets/Text Animation 1.ffx",
+    "categories": [
+      "Slide"
+    ],
+    "thumbPath": "previews/thumbs/Text Animation 1.png",
+    "videoPath": "previews/videos/Text Animation 1.webm"
+  },
+  {
+    "id": "text-animation-2",
+    "originalName": "Text Animation 2.ffx",
+    "displayName": "Text Animation 2",
+    "filePath": "presets/Text Animation 2.ffx",
+    "categories": [
+      "General"
+    ],
+    "thumbPath": "previews/thumbs/Text Animation 2.png",
+    "videoPath": "previews/videos/Text Animation 2.webm"
+  },
+  {
+    "id": "text-animation-3",
+    "originalName": "Text Animation 3.ffx",
+    "displayName": "Text Animation 3",
+    "filePath": "presets/Text Animation 3.ffx",
+    "categories": [
+      "General"
+    ],
+    "thumbPath": "previews/thumbs/Text Animation 3.png",
+    "videoPath": "previews/videos/Text Animation 3.webm"
+  },
+  {
+    "id": "text-animation-4",
+    "originalName": "Text Animation 4.ffx",
+    "displayName": "Text Animation 4",
+    "filePath": "presets/Text Animation 4.ffx",
+    "categories": [
+      "General"
+    ],
+    "thumbPath": "previews/thumbs/Text Animation 4.png",
+    "videoPath": "previews/videos/Text Animation 4.webm"
   }
 ]
